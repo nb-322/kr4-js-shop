@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Контакты учебного интернет-магазина: телефон, e-mail, адрес и время работы.">
+    <title>Контакты - Учебный интернет-магазин</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+<header class="site-header">
+    <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+        <nav class="site-nav" aria-label="Основная навигация">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+                <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a>
+        <span class="breadcrumbs__current">Контакты</span>
+    </nav>
+
+    <section class="contacts-info">
+        <h1 class="contacts-info__title">Контакты</h1>
+        <p class="contacts-info__text">
+            Магазин работает только как учебный проект, поэтому данные ниже вымышленные.
+        </p>
+        <ul class="contacts">
+            <li class="contacts__item">Телефон: <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+            <li class="contacts__item">E-mail: <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
+            <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
+            <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
+        </ul>
+    </section>
+
+    <section class="feedback" id="feedback">
+        <h2 class="feedback__title">Обратная связь</h2>
+        <p class="feedback__text">
+            Заявку можно оставить через форму в модальном окне на главной странице:
+            выберите товар и нажмите «Быстрая заявка».
+        </p>
+        <a class="button button--primary" href="index.html#popular">Перейти к форме заявки</a>
+    </section>
+
+    <aside class="about">
+        <h2 class="about__title">Как добраться</h2>
+        <p class="about__text">
+            Пять минут пешком от метро «Юго-Западная». Вход со стороны двора,
+            второй этаж.
+        </p>
+    </aside>
+</main>
+
+<footer class="site-footer" id="contacts">
+    <h2 class="site-footer__title">Контакты</h2>
+    <ul class="contacts">
+        <li class="contacts__item">Телефон: <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+        <li class="contacts__item">E-mail: <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
+        <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
+        <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
+    </ul>
+    <p class="site-footer__text">&copy; 2026 Учебный проект</p>
+    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+</footer>
+
+<a class="scroll-top" href="#top" title="Наверх">Наверх</a>
+</body>
+</html>

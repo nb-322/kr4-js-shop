@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Контакты учебного интернет-магазина: телефон, e-mail, адрес и время работы.">
+    <title>Корзина — ShopProject</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+<header class="site-header">
+    <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+        <nav class="site-nav" aria-label="Основная навигация">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a class="breadcrumbs__link" href="index.html">Главная</a><span class="breadcrumbs__current">Корзина</span></nav>
+    <h1>Корзина</h1>
+    <p>Количество и товары сохраняются между посещениями. Цены указаны в рублях.</p>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="empty-state" id="cart-empty" hidden><h2>Корзина пока пуста</h2><p>Выберите периферию в каталоге и добавьте её сюда.</p><a class="button button--primary" href="catalog.html">Перейти в каталог</a></div>
+    <section id="cart-summary" class="cart-summary" hidden aria-label="Итоги заказа">
+        <form id="promo-form"><label for="promo-code">Промокод</label><div class="cart-actions"><input class="order-form__input" id="promo-code" placeholder="STUDENT10"><button class="button button--secondary" type="submit">Применить</button></div><p id="promo-status" role="status">STUDENT10 — скидка 10% для студентов.</p></form>
+        <p id="cart-subtotal"></p><p id="cart-discount"></p><h2 id="cart-total"></h2>
+        <div class="cart-actions"><a class="button button--primary" href="order.html?cart=1">Оформить заявку</a><button class="button button--secondary" type="button" id="clear-cart">Очистить корзину</button></div>
+    </section>
+</main>
+
+<footer class="site-footer" id="contacts">
+    <h2 class="site-footer__title">Контакты</h2>
+    <ul class="contacts">
+        <li class="contacts__item">Телефон: <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+        <li class="contacts__item">E-mail: <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
+        <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
+        <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
+    </ul>
+    <p class="site-footer__text">&copy; 2026 Учебный проект</p>
+    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+</footer>
+
+<a class="scroll-top" href="#top" title="Наверх">Наверх</a>
+</body>
+</html>

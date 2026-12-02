@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Карточка товара: беспроводные наушники ShopProject H1, характеристики, цена и заявка.">
+    <title>Наушники ShopProject H1 - Учебный интернет-магазин</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+<header class="site-header">
+    <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+        <nav class="site-nav" aria-label="Основная навигация">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="product.html">Товар</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a>
+        <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+        <span class="breadcrumbs__current">Наушники</span>
+    </nav>
+
+    <section class="product">
+        <h1 class="product__title">Беспроводные наушники ShopProject H1</h1>
+
+        <div class="product__layout">
+            <img class="product__image" src="images/headphones.svg" width="480" height="360"
+                 alt="Накладные беспроводные наушники, вид сбоку">
+
+            <div class="product__info">
+                <p class="product__description">
+                    Накладные наушники с активным шумоподавлением и временем работы до 30 часов.
+                    Складная конструкция, чехол в комплекте, быстрая зарядка за 10 минут даёт
+                    около 5 часов звука.
+                </p>
+                <p class="product__price">7900 руб.</p>
+                <p class="product__availability">В наличии, доставка по Москве за один день</p>
+                <a class="button button--primary product__button" href="order.html">Оставить заявку</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-specs" id="specs">
+        <h2 class="product-specs__title">Характеристики</h2>
+        <table class="product-table">
+            <caption class="product-table__caption">Характеристики модели ShopProject H1</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Параметр</th>
+                    <th scope="col">Значение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Тип</th>
+                    <td>Накладные, закрытые</td>
+                </tr>
+                <tr>
+                    <th scope="row">Подключение</th>
+                    <td>Bluetooth 5.3, кабель 3.5 мм</td>
+                </tr>
+                <tr>
+                    <th scope="row">Шумоподавление</th>
+                    <td>Активное, два режима</td>
+                </tr>
+                <tr>
+                    <th scope="row">Время работы</th>
+                    <td>До 30 часов</td>
+                </tr>
+                <tr>
+                    <th scope="row">Вес</th>
+                    <td>265 грамм</td>
+                </tr>
+                <tr>
+                    <th scope="row">Гарантия</th>
+                    <td>12 месяцев</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <aside class="about">
+        <h2 class="about__title">Доставка и возврат</h2>
+        <p class="about__text">
+            Доставка по Москве в день заказа, по России - от двух дней. Вернуть товар
+            можно в течение 14 дней, если сохранён комплект поставки.
+        </p>
+    </aside>
+</main>
+
+<footer class="site-footer" id="contacts">
+    <h2 class="site-footer__title">Контакты</h2>
+    <ul class="contacts">
+        <li class="contacts__item">Телефон: <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+        <li class="contacts__item">E-mail: <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
+        <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
+        <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
+    </ul>
+    <p class="site-footer__text">&copy; 2026 Учебный проект</p>
+    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+</footer>
+
+<a class="scroll-top" href="#top" title="Наверх">Наверх</a>
+</body>
+</html>
