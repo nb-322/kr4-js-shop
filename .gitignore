@@ -3,3 +3,7 @@
 node_modules/
 playwright-report/
 test-results/
+
+data/
+/bin/
+/kr4-js-shop

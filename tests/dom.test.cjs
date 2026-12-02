@@ -119,6 +119,30 @@ require('node:test').test(
     assert.deepEqual(o.errors, []);
     o.dom.window.close();
     console.log('Order validation/success/download/clear OK');
+    const online = await open('order.html?cart=1', saved);
+    const onlineForm = online.d.querySelector('#orderForm');
+    online.w.eval(
+      "ServiceAPI.ready = Promise.resolve(true); ServiceAPI.createOrder = async () => { throw new Error('Сохранение недоступно'); }",
+    );
+    onlineForm.elements.name.value = 'Тест';
+    onlineForm.elements.email.value = 'test@example.ru';
+    onlineForm.elements.phone.value = '9000000000';
+    onlineForm.elements.agreement.checked = true;
+    onlineForm.dispatchEvent(new online.w.Event('submit', { cancelable: true }));
+    await pause(10);
+    assert.equal(onlineForm.elements.name.value, 'Тест');
+    assert.equal(online.d.querySelector('[data-cart-count]').textContent, '2');
+    assert.equal(onlineForm.querySelector('[type=submit]').disabled, false);
+    assert.match(online.d.querySelector('#orderAlert').textContent, /Не удалось подтвердить/);
+    online.w.eval("ServiceAPI.createOrder = async () => ({ id: 'test-order', total: 6300 });");
+    onlineForm.dispatchEvent(new online.w.Event('submit', { cancelable: true }));
+    await pause(10);
+    assert.match(online.d.querySelector('#orderAlert').textContent, /test-order/);
+    assert.equal(online.d.querySelector('[data-cart-count]').textContent, '0');
+    assert.equal(onlineForm.elements.name.value, '');
+    assert.deepEqual(online.errors, []);
+    online.dom.window.close();
+
     const faceit = await open('order.html?service=esports');
     const esportsForm = faceit.d.querySelector('#orderForm');
     esportsForm.elements.rating.value = '20';

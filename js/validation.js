@@ -19,6 +19,16 @@
   let busy = false;
   let attempted = false;
   let downloadUrl;
+  const mode = element('p', 'small text-muted mb-3', 'Проверяем доступность сервиса заявок…');
+  form.before(mode);
+  ServiceAPI.ready.then((online) => {
+    mode.textContent = online
+      ? 'Заявка будет сохранена в сервисе после отправки.'
+      : 'Учебный режим: можно подготовить и скачать заявку без отправки.';
+    form.querySelector('[type=submit]').textContent = online
+      ? 'Отправить заявку'
+      : 'Подготовить заявку';
+  });
   const validated = [...form.elements].filter((field) => field.matches('input, select, textarea'));
   for (const field of validated) {
     const parent = field.closest('.input-group') || field.parentElement;
@@ -152,6 +162,22 @@
       '',
       'Предварительный расчёт. Запчасти оплачиваются отдельно. Стоимость согласуется после диагностики. Онлайн-отправка не выполнялась.',
     );
+    const selected = products.find((entry) => entry.slug === service.value);
+    const payload = {
+      name: name.value.trim(),
+      phone: phone.value,
+      email: email.value.trim(),
+      device: data.get('device') || '',
+      delivery: data.get('delivery'),
+      comment: data.get('comment') || '',
+      agreement: form.elements.agreement.checked,
+      items: isCart
+        ? Cart.getItems().map((item) => ({ serviceId: item.id, quantity: item.quantity }))
+        : [{ serviceId: selected.id, quantity: 1 }],
+      promo: isCart ? Cart.getPromo() : '',
+      faceitDiscount: service.value === 'esports' ? Number(rating.value) : 0,
+      faceitProfile: service.value === 'esports' ? profile.value.trim() : '',
+    };
     busy = true;
     const controls = [...form.elements];
     const previous = controls.map((control) => control.disabled);
@@ -159,9 +185,36 @@
       control.disabled = true;
     });
     form.setAttribute('aria-busy', 'true');
-    success.textContent = 'Подготавливаем заявку…';
+    success.classList.remove('alert-danger');
+    success.classList.add('alert-success');
+    success.textContent = 'Обрабатываем заявку…';
     success.classList.remove('d-none');
-    await new Promise((resolve) => setTimeout(resolve, 450));
+    let receipt;
+    try {
+      if (await ServiceAPI.ready) {
+        receipt = await ServiceAPI.createOrder(payload);
+        lines[lines.length - 1] =
+          'Предварительный расчёт. Запчасти оплачиваются отдельно. Стоимость согласуется после диагностики.';
+        lines.push(
+          `Номер заявки: ${receipt.id}`,
+          `Итого по расчёту сервера: от ${money(receipt.total)}`,
+        );
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 450));
+      }
+    } catch (error) {
+      controls.forEach((control, index) => {
+        control.disabled = previous[index];
+      });
+      form.removeAttribute('aria-busy');
+      busy = false;
+      success.classList.remove('alert-success');
+      success.classList.add('alert-danger');
+      success.textContent = `Не удалось подтвердить сохранение заявки. ${error.name === 'TimeoutError' || error.name === 'TypeError' ? 'Проверьте соединение и работу сервера.' : error.message} Данные формы и корзина сохранены. Если ответ потерялся, заявка могла сохраниться на сервере.`;
+      success.tabIndex = -1;
+      success.focus();
+      return;
+    }
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     downloadUrl = URL.createObjectURL(
       new Blob(['\ufeff' + lines.join('\n')], { type: 'text/plain;charset=utf-8' }),
@@ -182,7 +235,9 @@
       element(
         'p',
         'mb-2',
-        'Заявка подготовлена. Скачайте файл и передайте его сервису. Данные не отправлялись на сервер.',
+        receipt
+          ? `Заявка №${receipt.id} сохранена. Предварительная стоимость работ: от ${money(receipt.total)}. Можно скачать копию.`
+          : 'Заявка подготовлена. Скачайте файл и передайте его сервису. Данные не отправлялись на сервер.',
       ),
     );
     const download = element('a', 'btn btn-outline-primary', 'Скачать заявку');

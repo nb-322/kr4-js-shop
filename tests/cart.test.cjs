@@ -97,3 +97,10 @@ test('неверный промокод снимает скидку, очист�
   assert.equal(run('Cart.count()'), 0);
   assert.equal(run('Cart.getPromo()'), '');
 });
+
+// API и статическая версия используют один исходный каталог.
+test('статический каталог совпадает с services.json', () => {
+  const { run } = load();
+  const source = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'services.json'), 'utf8'));
+  assert.deepEqual(JSON.parse(run('JSON.stringify(products)')), source);
+});

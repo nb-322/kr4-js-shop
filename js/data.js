@@ -1,5 +1,5 @@
 'use strict';
-// Услуги исходного MR CYBORG; все цены предварительные, только за работы.
+// Generated from services.json: npm run data:generate
 const serviceProducts = [
   {
     id: 1,

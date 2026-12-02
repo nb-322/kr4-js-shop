@@ -79,6 +79,7 @@ function initCatalog() {
       `Найдено: ${sorted.length} из ${products.length}`;
     document.querySelector('#catalog-empty').hidden = sorted.length > 0;
   }
+  document.addEventListener('services:loaded', render);
   form.addEventListener('input', render);
   form.addEventListener('change', render);
   form.addEventListener('submit', (event) => event.preventDefault());
