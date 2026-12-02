@@ -1,175 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Главная страница учебного интернет-магазина: популярные товары, преимущества и заявка.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Главная страница учебного интернет-магазина: популярные товары, преимущества и заявка."
+    />
     <title>Главная - Учебный интернет-магазин</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
     <script src="js/cart.js" defer></script>
     <script src="js/catalog.js" defer></script>
     <script src="js/modal.js" defer></script>
     <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
-</head>
-<body id="top">
-<header class="site-header">
-    <div class="site-header__inner">
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <div class="site-header__inner">
         <a class="site-header__logo" href="index.html">ShopProject</a>
         <nav class="site-nav" aria-label="Основная навигация">
-            <ul class="site-nav__list">
-                <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-            </ul>
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link site-nav__link--active" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">Товар</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Заявка</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="cart.html"
+                >Корзина (<span data-cart-count>0</span>)</a
+              >
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+            </li>
+          </ul>
         </nav>
-    </div>
-</header>
+      </div>
+    </header>
 
-<main class="page">
-    <section class="hero">
+    <main class="page">
+      <section class="hero">
         <h1 class="hero__title">Учебный интернет-магазин</h1>
         <p class="hero__text">
-            Стартовая страница учебного проекта. Дальше на её основе
-            будет сделан многостраничный сайт магазина.
+          Стартовая страница учебного проекта. Дальше на её основе будет сделан многостраничный сайт
+          магазина.
         </p>
         <a class="button button--primary hero__button" href="#popular">Перейти к товарам</a>
-    </section>
+      </section>
 
-    <section class="advantages" id="advantages">
+      <section class="advantages" id="advantages">
         <h2 class="advantages__title">Преимущества</h2>
         <ul class="advantages__list">
-            <li class="advantages__item">доставка по Москве за один день;</li>
-            <li class="advantages__item">гарантия 12 месяцев;</li>
-            <li class="advantages__item">оплата при получении;</li>
-            <li class="advantages__item">возврат в течение 14 дней.</li>
+          <li class="advantages__item">доставка по Москве за один день;</li>
+          <li class="advantages__item">гарантия 12 месяцев;</li>
+          <li class="advantages__item">оплата при получении;</li>
+          <li class="advantages__item">возврат в течение 14 дней.</li>
         </ul>
-    </section>
+      </section>
 
-    <section class="products" id="popular">
+      <section class="products" id="popular">
         <h2 class="products__title">Популярные товары</h2>
 
         <div class="products-grid" id="popular-grid"></div>
+      </section>
 
-    </section>
+      <p class="success-message" id="success-message" role="status" hidden>Заявка подготовлена.</p>
 
-    <p class="success-message" id="success-message" role="status" hidden>
-        Заявка подготовлена.
-    </p>
-
-    <aside class="about">
+      <aside class="about">
         <h2 class="about__title">О проекте</h2>
         <p class="about__text">
-            Интерактивный магазин на чистом JavaScript: поиск, фильтры, корзина и заявка. Контрольная работа №4.
+          Интерактивный магазин на чистом JavaScript: поиск, фильтры, корзина и заявка. Контрольная
+          работа №4.
         </p>
-    </aside>
-</main>
+      </aside>
+    </main>
 
-<footer class="site-footer" id="contacts">
-    <h2 class="site-footer__title">Контакты</h2>
-    <ul class="contacts">
-        <li class="contacts__item">Телефон: <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a></li>
-        <li class="contacts__item">E-mail: <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
+    <footer class="site-footer" id="contacts">
+      <h2 class="site-footer__title">Контакты</h2>
+      <ul class="contacts">
+        <li class="contacts__item">
+          Телефон:
+          <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a>
+        </li>
+        <li class="contacts__item">
+          E-mail:
+          <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a>
+        </li>
         <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
         <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
-    </ul>
-    <p class="site-footer__text">&copy; 2026 Учебный проект</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-</footer>
+      </ul>
+      <p class="site-footer__text">&copy; 2026 Учебный проект</p>
+      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
 
-<a class="scroll-top" href="#top" title="Наверх">Наверх</a>
+    <a class="scroll-top" href="#top" title="Наверх">Наверх</a>
 
-<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-    <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
-    <form class="order-form" id="order-form" action="#" method="post" novalidate>
-        <input id="selected-product" name="selected-product" type="hidden">
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+      <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+      <form class="order-form" id="order-form" action="#" method="post" novalidate>
+        <input id="selected-product" name="selected-product" type="hidden" />
 
         <div class="order-form__field">
-            <label class="order-form__label" for="order-name">Имя</label>
-            <input
-                class="order-form__input"
-                id="order-name"
-                name="name"
-                type="text"
-                placeholder="Введите ваше имя"
-                minlength="2"
-                autocomplete="given-name"
-                required
-            >
+          <label class="order-form__label" for="order-name">Имя</label>
+          <input
+            class="order-form__input"
+            id="order-name"
+            name="name"
+            type="text"
+            placeholder="Введите ваше имя"
+            minlength="2"
+            autocomplete="given-name"
+            required
+          />
         </div>
 
         <div class="order-form__field">
-            <label class="order-form__label" for="order-email">E-mail</label>
-            <input
-                class="order-form__input"
-                id="order-email"
-                name="email"
-                type="email"
-                placeholder="example@mail.ru"
-                autocomplete="email"
-                required
-            >
+          <label class="order-form__label" for="order-email">E-mail</label>
+          <input
+            class="order-form__input"
+            id="order-email"
+            name="email"
+            type="email"
+            placeholder="example@mail.ru"
+            autocomplete="email"
+            required
+          />
         </div>
 
         <div class="order-form__field">
-            <label class="order-form__label" for="order-phone">Телефон</label>
-            <input
-                class="order-form__input"
-                id="order-phone" aria-describedby="order-phone-hint"
-                name="phone"
-                type="tel"
-                inputmode="tel"
-                placeholder="+7 (900) 000-00-00"
-                autocomplete="tel"
-                required
-            >
-            <small id="order-phone-hint" class="order-form__hint">Российский номер: +7 (900) 000-00-00 или 89000000000</small>
+          <label class="order-form__label" for="order-phone">Телефон</label>
+          <input
+            class="order-form__input"
+            id="order-phone"
+            aria-describedby="order-phone-hint"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            placeholder="+7 (900) 000-00-00"
+            autocomplete="tel"
+            required
+          />
+          <small id="order-phone-hint" class="order-form__hint"
+            >Российский номер: +7 (900) 000-00-00 или 89000000000</small
+          >
         </div>
 
         <div class="order-form__field">
-            <label class="order-form__label" for="order-date">Дата связи</label>
-            <input class="order-form__input" id="order-date" name="date" type="date">
+          <label class="order-form__label" for="order-date">Дата связи</label>
+          <input class="order-form__input" id="order-date" name="date" type="date" />
         </div>
 
         <div class="order-form__field">
-            <label class="order-form__label" for="order-topic">Тема заявки</label>
-            <select class="order-form__select" id="order-topic" name="topic" required>
-                <option value="">Выберите тему</option>
-                <option value="product">Заказ товара</option>
-                <option value="consultation">Консультация</option>
-                <option value="delivery">Доставка</option>
-            </select>
+          <label class="order-form__label" for="order-topic">Тема заявки</label>
+          <select class="order-form__select" id="order-topic" name="topic" required>
+            <option value="">Выберите тему</option>
+            <option value="product">Заказ товара</option>
+            <option value="consultation">Консультация</option>
+            <option value="delivery">Доставка</option>
+          </select>
         </div>
 
         <div class="order-form__field">
-            <label class="order-form__label" for="order-comment">Комментарий</label>
-            <textarea
-                class="order-form__textarea"
-                id="order-comment"
-                name="comment"
-                rows="4"
-                placeholder="Укажите дополнительную информацию"
-            ></textarea>
+          <label class="order-form__label" for="order-comment">Комментарий</label>
+          <textarea
+            class="order-form__textarea"
+            id="order-comment"
+            name="comment"
+            rows="4"
+            placeholder="Укажите дополнительную информацию"
+          ></textarea>
         </div>
 
         <div class="order-form__field order-form__field--checkbox">
-            <label class="order-form__label">
-                <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" required>
-                Я согласен на обработку данных
-            </label>
+          <label class="order-form__label">
+            <input
+              class="order-form__checkbox"
+              id="order-agreement"
+              name="agreement"
+              type="checkbox"
+              required
+            />
+            Я согласен на обработку данных
+          </label>
         </div>
 
         <div class="order-form__actions">
-            <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
-            <button class="button button--primary" type="submit">Отправить заявку</button>
+          <button class="button button--secondary" type="button" id="close-order-dialog">
+            Закрыть
+          </button>
+          <button class="button button--primary" type="submit">Отправить заявку</button>
         </div>
-    </form>
-</dialog>
-</body>
+      </form>
+    </dialog>
+  </body>
 </html>

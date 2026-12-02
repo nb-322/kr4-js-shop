@@ -1,91 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Каталог товаров учебного интернет-магазина: наушники, клавиатуры, мыши и аксессуары.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Каталог товаров учебного интернет-магазина: наушники, клавиатуры, мыши и аксессуары."
+    />
     <title>Каталог товаров - Учебный интернет-магазин</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
     <script src="js/cart.js" defer></script>
     <script src="js/catalog.js" defer></script>
     <script src="js/modal.js" defer></script>
     <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
-</head>
-<body id="top">
-<header class="site-header">
-    <div class="site-header__inner">
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <div class="site-header__inner">
         <a class="site-header__logo" href="index.html">ShopProject</a>
         <nav class="site-nav" aria-label="Основная навигация">
-            <ul class="site-nav__list">
-                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-                <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-            </ul>
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">Товар</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Заявка</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="cart.html"
+                >Корзина (<span data-cart-count>0</span>)</a
+              >
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+            </li>
+          </ul>
         </nav>
-    </div>
-</header>
+      </div>
+    </header>
 
-<main class="page">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <main class="page">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a class="breadcrumbs__link" href="index.html">Главная</a>
         <span class="breadcrumbs__current">Каталог</span>
-    </nav>
+      </nav>
 
-    <section class="catalog">
+      <section class="catalog">
         <h1 class="catalog__title">Каталог товаров</h1>
         <p>Периферия для работы, учёбы и игр. Поиск и фильтры обновляют каталог сразу.</p>
-    </section>
-    <section class="catalog-layout" aria-label="Каталог с фильтрами">
+      </section>
+      <section class="catalog-layout" aria-label="Каталог с фильтрами">
         <aside class="catalog-filters">
-            <h2 class="catalog-filters__title">Найти товар</h2>
-            <form class="catalog-filters__form" id="catalog-filters">
-                <label>Название<input class="catalog-filters__input" type="search" name="search" placeholder="Например, наушники"></label>
-                <label>Категория<select class="catalog-filters__input" name="category">
-                    <option value="all">Все категории</option>
-                    <option value="audio">Аудио</option><option value="keyboards">Клавиатуры</option>
-                    <option value="mice">Мыши</option><option value="accessories">Аксессуары</option>
-                </select></label>
-                <label>Цена от, ₽<input class="catalog-filters__input" name="price-from" type="number" min="0" placeholder="0"></label>
-                <label>Цена до, ₽<input class="catalog-filters__input" name="price-to" type="number" min="0" placeholder="Любая"></label>
-                <label>Сортировка<select class="catalog-filters__input" name="sort">
-                    <option value="default">По умолчанию</option><option value="price-asc">Сначала дешевле</option>
-                    <option value="price-desc">Сначала дороже</option><option value="title">По названию А–Я</option>
-                </select></label>
-                <button class="button button--secondary" type="reset">Сбросить фильтры</button>
-            </form>
+          <h2 class="catalog-filters__title">Найти товар</h2>
+          <form class="catalog-filters__form" id="catalog-filters">
+            <label
+              >Название<input
+                class="catalog-filters__input"
+                type="search"
+                name="search"
+                placeholder="Например, наушники"
+            /></label>
+            <label
+              >Категория<select class="catalog-filters__input" name="category">
+                <option value="all">Все категории</option>
+                <option value="audio">Аудио</option>
+                <option value="keyboards">Клавиатуры</option>
+                <option value="mice">Мыши</option>
+                <option value="accessories">Аксессуары</option>
+              </select></label
+            >
+            <label
+              >Цена от, ₽<input
+                class="catalog-filters__input"
+                name="price-from"
+                type="number"
+                min="0"
+                placeholder="0"
+            /></label>
+            <label
+              >Цена до, ₽<input
+                class="catalog-filters__input"
+                name="price-to"
+                type="number"
+                min="0"
+                placeholder="Любая"
+            /></label>
+            <label
+              >Сортировка<select class="catalog-filters__input" name="sort">
+                <option value="default">По умолчанию</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="title">По названию А–Я</option>
+              </select></label
+            >
+            <button class="button button--secondary" type="reset">Сбросить фильтры</button>
+          </form>
         </aside>
         <section class="catalog-products" aria-labelledby="goods-title">
-            <h2 id="goods-title">Товары</h2>
-            <p id="catalog-status" role="status"></p>
-            <div class="products-grid" id="catalog-grid"></div>
-            <div class="empty-state" id="catalog-empty" hidden>
-                <h3>Ничего не нашлось</h3><p>Попробуйте другое название или уберите ограничения по цене и категории.</p>
-                <button class="button button--primary" id="reset-catalog" type="button">Показать все товары</button>
-            </div>
-            <noscript>Для каталога включите JavaScript в браузере.</noscript>
+          <h2 id="goods-title">Товары</h2>
+          <p id="catalog-status" role="status"></p>
+          <div class="products-grid" id="catalog-grid"></div>
+          <div class="empty-state" id="catalog-empty" hidden>
+            <h3>Ничего не нашлось</h3>
+            <p>Попробуйте другое название или уберите ограничения по цене и категории.</p>
+            <button class="button button--primary" id="reset-catalog" type="button">
+              Показать все товары
+            </button>
+          </div>
+          <noscript>Для каталога включите JavaScript в браузере.</noscript>
         </section>
-    </section>
-</main>
+      </section>
+    </main>
 
-<footer class="site-footer" id="contacts">
-    <h2 class="site-footer__title">Контакты</h2>
-    <ul class="contacts">
-        <li class="contacts__item">Телефон: <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a></li>
-        <li class="contacts__item">E-mail: <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
+    <footer class="site-footer" id="contacts">
+      <h2 class="site-footer__title">Контакты</h2>
+      <ul class="contacts">
+        <li class="contacts__item">
+          Телефон:
+          <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a>
+        </li>
+        <li class="contacts__item">
+          E-mail:
+          <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a>
+        </li>
         <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
         <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
-    </ul>
-    <p class="site-footer__text">&copy; 2026 Учебный проект</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-</footer>
+      </ul>
+      <p class="site-footer__text">&copy; 2026 Учебный проект</p>
+      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
 
-<a class="scroll-top" href="#top" title="Наверх">Наверх</a>
-</body>
+    <a class="scroll-top" href="#top" title="Наверх">Наверх</a>
+  </body>
 </html>
