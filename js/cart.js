@@ -1,7 +1,7 @@
 'use strict';
 
 const Cart = (() => {
-  const key = 'shopproject-kr4-cart';
+  const key = 'mr-cyborg-kr4-cart';
   let items = [];
   let promo = '';
   let persistenceAvailable = true;
@@ -117,7 +117,7 @@ function initCart() {
         ['+', 'increase', 'Увеличить количество'],
         ['Удалить', 'remove', 'Удалить'],
       ]) {
-        const button = element('button', 'button button--secondary', label);
+        const button = element('button', 'btn btn-outline-secondary', label);
         button.type = 'button';
         button.dataset.action = action;
         button.dataset.id = item.id;
@@ -129,9 +129,9 @@ function initCart() {
       container.append(row);
     }
     const totals = Cart.totals();
-    document.querySelector('#cart-subtotal').textContent = `Товары: ${money(totals.subtotal)}`;
+    document.querySelector('#cart-subtotal').textContent = `Работы от: ${money(totals.subtotal)}`;
     document.querySelector('#cart-discount').textContent = `Скидка: ${money(totals.discount)}`;
-    document.querySelector('#cart-total').textContent = `Итого: ${money(totals.total)}`;
+    document.querySelector('#cart-total').textContent = `Итого от: ${money(totals.total)}`;
   }
   render();
   document.addEventListener('cart:change', render);

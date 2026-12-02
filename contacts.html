@@ -5,112 +5,263 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Контакты учебного интернет-магазина: телефон, e-mail, адрес и время работы."
+      content="Контакты MR CYBORG: Москва, бульвар Генерала Карбышева, 18к3. +7 (919) 899-84-36. Ежедневно с 08:00 до 22:00. Карта и маршрут."
     />
-    <title>Контакты - Учебный интернет-магазин</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
+    <title>Контакты — MR CYBORG</title>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <link rel="stylesheet" href="css/features.css" />
     <script src="js/data.js" defer></script>
+    <script src="js/features.js" defer></script>
+    <link rel="stylesheet" href="css/kr4.css" />
+  </head>
+  <body data-bs-theme="dark">
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <nav class="navbar navbar-expand-xl navbar-dark" aria-label="Основное меню">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"
+          >MR CYBORG<span class="brand-dot" aria-hidden="true">.</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Открыть меню"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="computer-services.html">Компьютерные услуги</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="phone-services.html">Телефонные услуги</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="contacts.html">Контакты</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Все услуги</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a>
+            </li>
+            <li class="nav-item ms-xl-3 my-2 my-xl-0">
+              <a class="btn btn-primary w-100" href="order.html"
+                >Оставить заявку <span aria-hidden="true">↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container page-content contacts-page my-5" id="main-content">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Контакты</li>
+        </ol>
+      </nav>
+      <div class="row g-4 align-items-center mb-5">
+        <div class="col-12 col-lg-8">
+          <p class="eyebrow">MR CYBORG/CONNECT</p>
+          <h1 class="page-title">На связи<span class="text-accent">.</span></h1>
+          <p class="text-muted contacts-intro">
+            Звоните, пишите или приносите технику.<br />Найдём решение — от ремонта до апгрейда.
+          </p>
+        </div>
+        <div class="col-12 col-lg-4">
+          <section class="uptime-card" aria-labelledby="uptime-title">
+            <p class="contact-label" id="uptime-title">
+              <span class="uptime-dot" aria-hidden="true"></span>UPTIME / ЧАСЫ РАБОТЫ
+            </p>
+            <p class="uptime-value">08:00<span>—</span>22:00</p>
+            <p class="small text-muted mb-0">Ежедневно · московское время</p>
+            <div class="uptime-track" aria-hidden="true"><span></span></div>
+            <p class="uptime-caption">14 часов на связи. Каждый день.</p>
+          </section>
+        </div>
+      </div>
+      <div class="row g-3 mb-5">
+        <div class="col-12 col-lg-6">
+          <a class="contact-card" href="tel:+79198998436"
+            ><span class="contact-label">01 / ПОЗВОНИТЬ</span
+            ><span class="contact-value"
+              >+7 (919) 899-84-36 <span class="contact-arrow" aria-hidden="true">↗</span></span
+            ><span class="small text-muted">Обсудим задачу и подскажем, с чего начать.</span></a
+          >
+        </div>
+        <div class="col-12 col-lg-6">
+          <a class="contact-card" href="mailto:MISTER_CYBORG@yandex.ru"
+            ><span class="contact-label">02 / НАПИСАТЬ</span
+            ><span class="contact-value contact-email"
+              >MISTER_CYBORG@yandex.ru
+              <span class="contact-arrow" aria-hidden="true">↗</span></span
+            ><span class="small text-muted">Отправьте описание проблемы или файл заявки.</span></a
+          >
+        </div>
+      </div>
+      <section class="location-panel" id="location" aria-labelledby="location-title">
+        <div class="row g-0">
+          <div class="col-12 col-lg-4">
+            <div class="location-info">
+              <p class="contact-label">03 / ТОЧКА ПОДКЛЮЧЕНИЯ</p>
+              <h2 class="section-title" id="location-title">Заходите.<br />Мы рядом.</h2>
+              <address class="location-address">
+                Москва,<br />бульвар Генерала<br />Карбышева, 18к3
+              </address>
+              <p class="small text-muted">
+                Перед визитом можно позвонить: уточним детали и подготовимся к вашей задаче.
+              </p>
+              <a
+                class="btn btn-primary w-100"
+                href="https://yandex.ru/maps/?rtext=~55.781312%2C37.474210&amp;rtt=auto"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Построить маршрут <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+          <div class="col-12 col-lg-8">
+            <div class="contact-map">
+              <iframe
+                src="https://yandex.ru/map-widget/v1/?ll=37.474210%2C55.781312&amp;z=17&amp;pt=37.474210%2C55.781312%2Cpm2rdm&amp;theme=dark"
+                title="Яндекс Карты: Москва, бульвар Генерала Карбышева, 18к3"
+                width="800"
+                height="480"
+                loading="lazy"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="map-caption">
+          <span>MR CYBORG / МОСКВА</span
+          ><a
+            href="https://yandex.ru/maps/?ll=37.474210%2C55.781312&amp;z=17&amp;pt=37.474210,55.781312,pm2rdm"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Открыть в Яндекс Картах ↗</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-identity">
+            <a class="footer-brand" href="index.html">MR CYBORG<span aria-hidden="true">.</span></a>
+            <p class="footer-description">
+              Возвращаем технику в строй.<br />Ремонтируем, настраиваем и помогаем выбрать апгрейд.
+            </p>
+          </div>
+          <nav class="footer-column" aria-label="Навигация в футере">
+            <h2 class="footer-heading">Навигация</h2>
+            <a class="footer-link" href="index.html">Главная</a>
+            <a class="footer-link" href="computer-services.html">Компьютерные услуги</a>
+            <a class="footer-link" href="phone-services.html">Телефонные услуги</a>
+          </nav>
+          <div class="footer-column">
+            <h2 class="footer-heading">На связи</h2>
+            <a class="footer-link footer-icon-link" href="tel:+79198998436"
+              ><svg
+                class="footer-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2Z"
+                /></svg
+              ><span>+7 (919) 899-84-36</span></a
+            >
+            <p class="footer-schedule">
+              <span class="uptime-dot" aria-hidden="true"></span
+              ><span class="footer-uptime-label">UPTIME</span> 08:00–22:00
+            </p>
+            <p class="footer-timezone">Ежедневно · МСК</p>
+            <a
+              class="footer-link footer-email footer-icon-link"
+              href="mailto:MISTER_CYBORG@yandex.ru"
+              ><svg
+                class="footer-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4 7 8 6 8-6" /></svg
+              ><span>MISTER_CYBORG@yandex.ru</span></a
+            >
+          </div>
+          <div class="footer-column footer-location">
+            <h2 class="footer-heading">MR CYBORG в Москве</h2>
+            <address>
+              <a class="footer-link footer-icon-link footer-address" href="contacts.html#location"
+                ><svg
+                  class="footer-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                  <circle cx="12" cy="10" r="2.5" /></svg
+                ><span>Бульвар Генерала<br />Карбышева, 18к3</span></a
+              >
+            </address>
+            <a
+              class="btn btn-primary footer-route"
+              href="https://yandex.ru/maps/?rtext=~55.781312%2C37.474210&amp;rtt=auto"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Построить маршрут <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <small>&copy; 2026 MR CYBORG. Все права защищены.</small
+          ><a class="footer-top" href="#main-content" aria-label="Вернуться к началу страницы"
+            ><span aria-hidden="true">↑</span></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="js/cart.js" defer></script>
     <script src="js/catalog.js" defer></script>
     <script src="js/modal.js" defer></script>
     <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
-  </head>
-  <body id="top">
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="site-header__logo" href="index.html">ShopProject</a>
-        <nav class="site-nav" aria-label="Основная навигация">
-          <ul class="site-nav__list">
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="index.html">Главная</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="catalog.html">Каталог</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="product.html">Товар</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="order.html">Заявка</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="cart.html"
-                >Корзина (<span data-cart-count>0</span>)</a
-              >
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <main class="page">
-      <nav class="breadcrumbs" aria-label="Хлебные крошки">
-        <a class="breadcrumbs__link" href="index.html">Главная</a>
-        <span class="breadcrumbs__current">Контакты</span>
-      </nav>
-
-      <section class="contacts-info">
-        <h1 class="contacts-info__title">Контакты</h1>
-        <p class="contacts-info__text">
-          Магазин работает только как учебный проект, поэтому данные ниже вымышленные.
-        </p>
-        <ul class="contacts">
-          <li class="contacts__item">
-            Телефон:
-            <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a>
-          </li>
-          <li class="contacts__item">
-            E-mail:
-            <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a>
-          </li>
-          <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
-          <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
-        </ul>
-      </section>
-
-      <section class="feedback" id="feedback">
-        <h2 class="feedback__title">Обратная связь</h2>
-        <p class="feedback__text">
-          Заявку можно оставить через форму в модальном окне на главной странице: выберите товар и
-          нажмите «Быстрая заявка».
-        </p>
-        <a class="button button--primary" href="index.html#popular">Перейти к форме заявки</a>
-      </section>
-
-      <aside class="about">
-        <h2 class="about__title">Как добраться</h2>
-        <p class="about__text">
-          Пять минут пешком от метро «Юго-Западная». Вход со стороны двора, второй этаж.
-        </p>
-      </aside>
-    </main>
-
-    <footer class="site-footer" id="contacts">
-      <h2 class="site-footer__title">Контакты</h2>
-      <ul class="contacts">
-        <li class="contacts__item">
-          Телефон:
-          <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a>
-        </li>
-        <li class="contacts__item">
-          E-mail:
-          <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a>
-        </li>
-        <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
-        <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
-      </ul>
-      <p class="site-footer__text">&copy; 2026 Учебный проект</p>
-      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-    </footer>
-
-    <a class="scroll-top" href="#top" title="Наверх">Наверх</a>
   </body>
 </html>

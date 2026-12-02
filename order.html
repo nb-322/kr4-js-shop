@@ -3,185 +3,368 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Форма оформления заявки учебного интернет-магазина." />
-    <title>Оформление заявки - Учебный интернет-магазин</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
+    <meta
+      name="description"
+      content="Форма заявки на ремонт техники: услуга, устройство и способ передачи."
+    />
+    <title>Заявка на ремонт - MR CYBORG</title>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <link rel="stylesheet" href="css/features.css" />
     <script src="js/data.js" defer></script>
+    <script src="js/features.js" defer></script>
+    <link rel="stylesheet" href="css/kr4.css" />
+  </head>
+  <body data-bs-theme="dark">
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <nav class="navbar navbar-expand-xl navbar-dark" aria-label="Основное меню">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"
+          >MR CYBORG<span class="brand-dot" aria-hidden="true">.</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Открыть меню"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="computer-services.html">Компьютерные услуги</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="phone-services.html">Телефонные услуги</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Все услуги</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a>
+            </li>
+            <li class="nav-item ms-xl-3 my-2 my-xl-0">
+              <a class="btn btn-primary w-100" href="order.html"
+                >Оставить заявку <span aria-hidden="true">↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container page-content my-5" id="main-content">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Заявка на ремонт</li>
+        </ol>
+      </nav>
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+              <h1 class="h4 mb-0">Заявка на ремонт</h1>
+            </div>
+            <div class="card-body">
+              <div class="alert alert-info" role="alert">
+                Опишите задачу — подготовим файл заявки с выбранной услугой. Поля со звёздочкой
+                обязательные.
+              </div>
+
+              <div class="alert alert-success d-none" role="alert" id="orderAlert">
+                Файл заявки подготовлен. Передайте его сервису для согласования работ.
+              </div>
+
+              <p id="order-summary" class="alert alert-info" hidden role="status"></p>
+              <form class="row g-3 needs-validation js-form" id="orderForm" novalidate>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="order-name">Имя *</label>
+                  <input
+                    class="form-control"
+                    id="order-name"
+                    name="name"
+                    type="text"
+                    minlength="2"
+                    autocomplete="name"
+                    required
+                  />
+                  <div class="invalid-feedback">Введите имя, минимум два символа.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="order-email">E-mail *</label>
+                  <input
+                    class="form-control"
+                    id="order-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="example@mail.ru"
+                    required
+                  />
+                  <div class="invalid-feedback">Проверьте адрес, нужен формат example@mail.ru.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="order-phone">Телефон *</label>
+                  <div class="input-group">
+                    <span class="input-group-text">+7</span>
+                    <input
+                      class="form-control"
+                      id="order-phone"
+                      name="phone"
+                      maxlength="20"
+                      type="tel"
+                      autocomplete="tel-national"
+                      inputmode="tel"
+                      placeholder="900 000-00-00"
+                      required
+                    />
+                    <div class="invalid-feedback">
+                      Введите 10 цифр номера, например 900 000-00-00.
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="order-service">Услуга *</label>
+                  <select class="form-select" id="order-service" name="service" required>
+                    <option value="" selected disabled>Выберите услугу</option>
+                    <option value="cart" id="cart-order-option" hidden>
+                      Все услуги из корзины
+                    </option>
+                    <optgroup label="Компьютерные услуги">
+                      <option value="cooling">Чистка и замена термопасты</option>
+                      <option value="data">Восстановление данных</option>
+                      <option value="motherboard">Ремонт материнской платы</option>
+                      <option value="software">Установка системы и программ</option>
+                      <option value="esports">Анализ и апгрейд ПК для киберспорта</option>
+                      <option value="ssd">Замена SSD и перенос системы</option>
+                      <option value="ram">Установка оперативной памяти</option>
+                    </optgroup>
+                    <optgroup label="Телефонные услуги">
+                      <option value="screen">Замена экрана смартфона</option>
+                      <option value="battery">Замена аккумулятора</option>
+                      <option value="charging">Ремонт разъёма зарядки</option>
+                      <option value="camera">Замена камеры смартфона</option>
+                    </optgroup>
+                  </select>
+                  <div class="invalid-feedback">Выберите услугу из списка.</div>
+                </div>
+                <div class="col-12" id="esports-fields" hidden>
+                  <fieldset class="border rounded p-3">
+                    <legend class="float-none w-auto px-2 fs-6">Подготовка ПК к киберспорту</legend>
+                    <p class="small text-muted">
+                      Проверим FPS и температуры, подберём апгрейд и сравним результаты до и после
+                      настройки.
+                    </p>
+                    <label class="form-label" for="order-rating">Уровень FACEIT</label>
+                    <select
+                      class="form-select mb-3"
+                      id="order-rating"
+                      name="rating"
+                      disabled
+                      aria-describedby="esports-estimate esports-terms"
+                    >
+                      <option value="0">Без рейтинга — без скидки</option>
+                      <option value="5">Уровень 1–3 — скидка 5%</option>
+                      <option value="10">Уровень 4–6 — скидка 10%</option>
+                      <option value="15">Уровень 7–9 — скидка 15%</option>
+                      <option value="20">Уровень 10 — скидка 20%</option>
+                    </select>
+                    <label class="form-label" for="order-profile">Ссылка на профиль FACEIT</label>
+                    <div class="mb-3">
+                      <input
+                        class="form-control"
+                        id="order-profile"
+                        name="profile"
+                        type="url"
+                        placeholder="https://www.faceit.com/en/players/…"
+                        disabled
+                      />
+                      <div class="invalid-feedback">Укажите ссылку на профиль игрока FACEIT.</div>
+                    </div>
+                    <p class="fw-bold mb-2" id="esports-estimate" role="status" aria-live="polite">
+                      Работы от 4 000 ₽ · скидка 0%
+                    </p>
+                    <p class="small text-muted mb-0" id="esports-terms">
+                      Предварительный расчёт. Скидка на работы предоставляется после подтверждения
+                      уровня по профилю. Комплектующие оплачиваются отдельно; итоговую смету
+                      согласуем после диагностики.
+                    </p>
+                  </fieldset>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="order-device">Устройство</label>
+                  <input
+                    class="form-control"
+                    id="order-device"
+                    name="device"
+                    type="text"
+                    placeholder="например, Lenovo IdeaPad 5"
+                  />
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="order-delivery">Как передать технику</label>
+                  <select class="form-select" id="order-delivery" name="delivery">
+                    <option selected>Привезу сам</option>
+                    <option>Вызвать курьера</option>
+                    <option>Выезд мастера</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="order-comment">Описание задачи</label>
+                  <textarea
+                    class="form-control"
+                    id="order-comment"
+                    name="comment"
+                    rows="4"
+                    placeholder="Опишите поломку или укажите игру, желаемый FPS, конфигурацию ПК и бюджет на апгрейд"
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      id="order-agree"
+                      name="agreement"
+                      type="checkbox"
+                      required
+                    />
+                    <label class="form-check-label" for="order-agree"
+                      >Я согласен на обработку данных *</label
+                    >
+                    <div class="invalid-feedback">Без согласия заявку отправить нельзя.</div>
+                  </div>
+                </div>
+                <div class="col-12 d-grid gap-2 d-sm-flex">
+                  <button class="btn btn-primary btn-lg" type="submit">Подготовить заявку</button>
+                  <button class="btn btn-outline-secondary btn-lg" type="reset">Очистить</button>
+                </div>
+              </form>
+              <p class="small text-muted mt-3 mb-0">
+                После проверки формы можно скачать файл заявки на ваше устройство. Онлайн-отправка в
+                сервис пока недоступна.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-identity">
+            <a class="footer-brand" href="index.html">MR CYBORG<span aria-hidden="true">.</span></a>
+            <p class="footer-description">
+              Возвращаем технику в строй.<br />Ремонтируем, настраиваем и помогаем выбрать апгрейд.
+            </p>
+          </div>
+          <nav class="footer-column" aria-label="Навигация в футере">
+            <h2 class="footer-heading">Навигация</h2>
+            <a class="footer-link" href="index.html">Главная</a>
+            <a class="footer-link" href="computer-services.html">Компьютерные услуги</a>
+            <a class="footer-link" href="phone-services.html">Телефонные услуги</a>
+          </nav>
+          <div class="footer-column">
+            <h2 class="footer-heading">На связи</h2>
+            <a class="footer-link footer-icon-link" href="tel:+79198998436"
+              ><svg
+                class="footer-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2Z"
+                /></svg
+              ><span>+7 (919) 899-84-36</span></a
+            >
+            <p class="footer-schedule">
+              <span class="uptime-dot" aria-hidden="true"></span
+              ><span class="footer-uptime-label">UPTIME</span> 08:00–22:00
+            </p>
+            <p class="footer-timezone">Ежедневно · МСК</p>
+            <a
+              class="footer-link footer-email footer-icon-link"
+              href="mailto:MISTER_CYBORG@yandex.ru"
+              ><svg
+                class="footer-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4 7 8 6 8-6" /></svg
+              ><span>MISTER_CYBORG@yandex.ru</span></a
+            >
+          </div>
+          <div class="footer-column footer-location">
+            <h2 class="footer-heading">MR CYBORG в Москве</h2>
+            <address>
+              <a class="footer-link footer-icon-link footer-address" href="contacts.html#location"
+                ><svg
+                  class="footer-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                  <circle cx="12" cy="10" r="2.5" /></svg
+                ><span>Бульвар Генерала<br />Карбышева, 18к3</span></a
+              >
+            </address>
+            <a
+              class="btn btn-primary footer-route"
+              href="https://yandex.ru/maps/?rtext=~55.781312%2C37.474210&amp;rtt=auto"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Построить маршрут <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <small>&copy; 2026 MR CYBORG. Все права защищены.</small
+          ><a class="footer-top" href="#main-content" aria-label="Вернуться к началу страницы"
+            ><span aria-hidden="true">↑</span></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="js/cart.js" defer></script>
     <script src="js/catalog.js" defer></script>
     <script src="js/modal.js" defer></script>
     <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
-  </head>
-  <body id="top">
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="site-header__logo" href="index.html">ShopProject</a>
-        <nav class="site-nav" aria-label="Основная навигация">
-          <ul class="site-nav__list">
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="index.html">Главная</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="catalog.html">Каталог</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="product.html">Товар</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link site-nav__link--active" href="order.html">Заявка</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="contacts.html">Контакты</a>
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="cart.html"
-                >Корзина (<span data-cart-count>0</span>)</a
-              >
-            </li>
-            <li class="site-nav__item">
-              <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <main class="page">
-      <nav class="breadcrumbs" aria-label="Хлебные крошки">
-        <a class="breadcrumbs__link" href="index.html">Главная</a>
-        <span class="breadcrumbs__current">Заявка</span>
-      </nav>
-
-      <section class="order">
-        <h1 class="order__title">Оформление заявки</h1>
-        <p class="order__text">
-          Учебная заявка: заполните форму, чтобы проверить данные и подготовить заказ. Отправка
-          имитируется в браузере. Поля со звёздочкой обязательны.
-        </p>
-
-        <p class="success-message" id="success-message" role="status" hidden>
-          Заявка подготовлена.
-        </p>
-
-        <p id="order-summary" role="status"></p>
-        <form class="order-form" id="order-form" action="#" method="post" novalidate>
-          <div class="order-form__field">
-            <label class="order-form__label" for="order-name">Имя *</label>
-            <input
-              class="order-form__input"
-              id="order-name"
-              name="name"
-              type="text"
-              placeholder="Введите ваше имя"
-              minlength="2"
-              autocomplete="given-name"
-              required
-            />
-          </div>
-
-          <div class="order-form__field">
-            <label class="order-form__label" for="order-email">E-mail *</label>
-            <input
-              class="order-form__input"
-              id="order-email"
-              name="email"
-              type="email"
-              placeholder="example@mail.ru"
-              autocomplete="email"
-              required
-            />
-          </div>
-
-          <div class="order-form__field">
-            <label class="order-form__label" for="order-phone">Телефон *</label>
-            <input
-              class="order-form__input"
-              id="order-phone"
-              aria-describedby="order-phone-hint"
-              name="phone"
-              type="tel"
-              inputmode="tel"
-              placeholder="+7 (900) 000-00-00"
-              autocomplete="tel"
-              required
-            />
-            <small id="order-phone-hint" class="order-form__hint"
-              >Российский номер: +7 (900) 000-00-00 или 89000000000</small
-            >
-          </div>
-
-          <div class="order-form__field">
-            <label class="order-form__label" for="order-product">Товар *</label>
-            <select class="order-form__select" id="order-product" name="selected-product" required>
-              <option value="">Выберите товар</option>
-            </select>
-          </div>
-
-          <div class="order-form__field">
-            <label class="order-form__label" for="order-date">Удобная дата связи</label>
-            <input class="order-form__input" id="order-date" name="date" type="date" />
-          </div>
-
-          <div class="order-form__field">
-            <label class="order-form__label" for="order-comment">Комментарий</label>
-            <textarea
-              class="order-form__textarea"
-              id="order-comment"
-              name="comment"
-              rows="4"
-              placeholder="Адрес доставки, удобное время звонка"
-            ></textarea>
-          </div>
-
-          <div class="order-form__field order-form__field--checkbox">
-            <label class="order-form__label">
-              <input
-                class="order-form__checkbox"
-                id="order-agreement"
-                name="agreement"
-                type="checkbox"
-                required
-              />
-              Я согласен на обработку данных *
-            </label>
-          </div>
-
-          <div class="order-form__actions">
-            <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
-            <button class="button button--primary" type="submit">Отправить заявку</button>
-          </div>
-        </form>
-      </section>
-
-      <aside class="about">
-        <h2 class="about__title">Что дальше</h2>
-        <p class="about__text">
-          Заявка пока никуда не отправляется: проект учебный, backend появится в следующих
-          контрольных работах. Данные проверяются только в браузере.
-        </p>
-      </aside>
-    </main>
-
-    <footer class="site-footer" id="contacts">
-      <h2 class="site-footer__title">Контакты</h2>
-      <ul class="contacts">
-        <li class="contacts__item">
-          Телефон:
-          <a class="contacts__link" href="tel:+74950000000">+7 (495) 000-00-00</a>
-        </li>
-        <li class="contacts__item">
-          E-mail:
-          <a class="contacts__link" href="mailto:info@shopproject.ru">info@shopproject.ru</a>
-        </li>
-        <li class="contacts__item">Адрес: Москва, проспект Вернадского, 78</li>
-        <li class="contacts__item">Время работы: ежедневно с 10:00 до 20:00</li>
-      </ul>
-      <p class="site-footer__text">&copy; 2026 Учебный проект</p>
-      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-    </footer>
-
-    <a class="scroll-top" href="#top" title="Наверх">Наверх</a>
   </body>
 </html>

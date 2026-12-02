@@ -4,16 +4,16 @@ function initModal() {
   let dialog = document.querySelector('#order-dialog');
   // На внутренних страницах показываем краткое окно с переходом к форме.
   if (!dialog) {
-    dialog = element('dialog', 'order-dialog');
+    dialog = element('dialog', 'feature-dialog order-dialog');
     dialog.id = 'quick-dialog';
     dialog.setAttribute('aria-labelledby', 'quick-title');
-    const title = element('h2', '', 'Быстрая заявка');
+    const title = element('h2', '', 'Подробнее об услуге');
     title.id = 'quick-title';
     const description = element('p');
     description.id = 'quick-description';
-    const link = element('a', 'button button--primary', 'Заполнить заявку');
+    const link = element('a', 'btn btn-primary', 'Заполнить заявку');
     link.id = 'quick-link';
-    const close = element('button', 'button button--secondary', 'Закрыть');
+    const close = element('button', 'btn btn-outline-secondary', 'Закрыть');
     close.type = 'button';
     close.dataset.closeDialog = '';
     dialog.append(title, description, link, close);
@@ -32,8 +32,8 @@ function initModal() {
         if (success) success.hidden = true;
       } else {
         dialog.querySelector('#quick-description').textContent =
-          `${product.title} — ${money(product.price)}`;
-        dialog.querySelector('#quick-link').href = `order.html?product=${product.id}`;
+          `${product.title}. ${product.description} Работы от ${money(product.price)}. Окончательная стоимость — после диагностики.`;
+        dialog.querySelector('#quick-link').href = `order.html?service=${product.slug}`;
       }
       dialog.showModal();
     }

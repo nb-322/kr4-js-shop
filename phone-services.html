@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ремонт смартфонов: экран, аккумулятор, камера и разъём зарядки. Цены, сроки и запись в MR CYBORG."
+    />
+    <title>Телефонные услуги — MR CYBORG</title>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <link rel="stylesheet" href="css/features.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/features.js" defer></script>
+    <link rel="stylesheet" href="css/kr4.css" />
+  </head>
+  <body data-bs-theme="dark">
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <nav class="navbar navbar-expand-xl navbar-dark" aria-label="Основное меню">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"
+          >MR CYBORG<span class="brand-dot" aria-hidden="true">.</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Открыть меню"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="computer-services.html">Компьютерные услуги</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="phone-services.html"
+                >Телефонные услуги</a
+              >
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Все услуги</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a>
+            </li>
+            <li class="nav-item ms-xl-3 my-2 my-xl-0">
+              <a class="btn btn-primary w-100" href="order.html"
+                >Оставить заявку <span aria-hidden="true">↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container page-content my-5" id="main-content" data-default-category="phone">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Услуги</li>
+        </ol>
+      </nav>
+      <header class="catalog-intro">
+        <p class="eyebrow">MR CYBORG / КАТАЛОГ УСЛУГ</p>
+        <h1 class="page-title">Ремонт смартфонов<span class="text-accent">.</span></h1>
+        <p class="text-muted">
+          Выберите нужные работы и соберите заявку. Точную стоимость согласуем после диагностики.
+        </p>
+        <div class="catalog-tags">
+          <span>11 направлений ремонта</span><span>Бесплатная диагностика</span
+          ><span>Гарантия на работы</span>
+        </div>
+      </header>
+      <section class="catalog-shell" aria-label="Каталог услуг">
+        <aside class="catalog-sidebar">
+          <p class="eyebrow">НАСТРОИТЬ ПОИСК</p>
+          <h2 class="h4 mb-4">Ваш ремонт</h2>
+          <form id="catalog-filters" class="d-grid gap-3">
+            <label class="form-label"
+              >Название услуги<input
+                class="form-control mt-2"
+                type="search"
+                name="search"
+                placeholder="Экран, SSD, чистка…"
+            /></label>
+            <label class="form-label"
+              >Устройство<select class="form-select mt-2" name="category">
+                <option value="all">Любая техника</option>
+                <option value="computer">Компьютеры и ноутбуки</option>
+                <option value="phone">Смартфоны</option>
+              </select></label
+            >
+            <div class="row g-2">
+              <label class="col-6 form-label"
+                >Цена от, ₽<input
+                  class="form-control mt-2"
+                  name="price-from"
+                  type="number"
+                  min="0"
+                  placeholder="0" /></label
+              ><label class="col-6 form-label"
+                >Цена до, ₽<input
+                  class="form-control mt-2"
+                  name="price-to"
+                  type="number"
+                  min="0"
+                  placeholder="Любая"
+              /></label>
+            </div>
+            <label class="form-label"
+              >Порядок<select class="form-select mt-2" name="sort">
+                <option value="default">Рекомендуемые</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="title">Название А–Я</option>
+              </select></label
+            >
+            <button class="btn btn-outline-secondary" type="reset">Сбросить фильтры</button>
+          </form>
+        </aside>
+        <div class="catalog-results">
+          <div class="catalog-results__heading">
+            <h2 class="h4 mb-0">Ремонт и апгрейд</h2>
+            <p id="catalog-status" class="text-muted mb-0" role="status"></p>
+          </div>
+          <div class="row g-4" id="catalog-grid"></div>
+          <div class="empty-state" id="catalog-empty" hidden>
+            <span class="eyebrow">0 РЕЗУЛЬТАТОВ</span>
+            <h3>Такой услуги не нашлось</h3>
+            <p class="text-muted">Попробуйте другое название или расширьте диапазон цены.</p>
+            <button class="btn btn-primary" id="reset-catalog" type="button">
+              Показать все услуги
+            </button>
+          </div>
+          <noscript>Для интерактивного каталога включите JavaScript.</noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-identity">
+            <a class="footer-brand" href="index.html">MR CYBORG<span aria-hidden="true">.</span></a>
+            <p class="footer-description">
+              Возвращаем технику в строй.<br />Ремонтируем, настраиваем и помогаем выбрать апгрейд.
+            </p>
+          </div>
+          <nav class="footer-column" aria-label="Навигация в футере">
+            <h2 class="footer-heading">Навигация</h2>
+            <a class="footer-link" href="index.html">Главная</a>
+            <a class="footer-link" href="computer-services.html">Компьютерные услуги</a>
+            <a class="footer-link" href="phone-services.html">Телефонные услуги</a>
+          </nav>
+          <div class="footer-column">
+            <h2 class="footer-heading">На связи</h2>
+            <a class="footer-link footer-icon-link" href="tel:+79198998436"
+              ><svg
+                class="footer-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2Z"
+                /></svg
+              ><span>+7 (919) 899-84-36</span></a
+            >
+            <p class="footer-schedule">
+              <span class="uptime-dot" aria-hidden="true"></span
+              ><span class="footer-uptime-label">UPTIME</span> 08:00–22:00
+            </p>
+            <p class="footer-timezone">Ежедневно · МСК</p>
+            <a
+              class="footer-link footer-email footer-icon-link"
+              href="mailto:MISTER_CYBORG@yandex.ru"
+              ><svg
+                class="footer-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4 7 8 6 8-6" /></svg
+              ><span>MISTER_CYBORG@yandex.ru</span></a
+            >
+          </div>
+          <div class="footer-column footer-location">
+            <h2 class="footer-heading">MR CYBORG в Москве</h2>
+            <address>
+              <a class="footer-link footer-icon-link footer-address" href="contacts.html#location"
+                ><svg
+                  class="footer-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                  <circle cx="12" cy="10" r="2.5" /></svg
+                ><span>Бульвар Генерала<br />Карбышева, 18к3</span></a
+              >
+            </address>
+            <a
+              class="btn btn-primary footer-route"
+              href="https://yandex.ru/maps/?rtext=~55.781312%2C37.474210&amp;rtt=auto"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Построить маршрут <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <small>&copy; 2026 MR CYBORG. Все права защищены.</small
+          ><a class="footer-top" href="#main-content" aria-label="Вернуться к началу страницы"
+            ><span aria-hidden="true">↑</span></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
